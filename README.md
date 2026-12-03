@@ -92,6 +92,10 @@ image that is still there (`docker image ls zenithlane-web`), then `docker compo
 Changes to `deploy/docker-compose.yml` or `deploy/deploy.sh` are not deployed by CI (the deploy key can't write them):
 copy them to `/opt/zenithlane-web/` as root.
 
+The container joins `streamator_edge`, the Caddy stack's network. If that stack is taken down with `docker compose down`,
+Docker can't remove the network while this container is attached; stop this one first (`docker compose -f
+/opt/zenithlane-web/docker-compose.yml down`), then bring it back up after the streamator stack.
+
 ## DNS
 
 Zone at helloly (ns1–4.helloly.com, edited in the helloly client area, "DNS-Verwaltung" → Zone Editor):
@@ -106,7 +110,3 @@ Zone at helloly (ns1–4.helloly.com, edited in the helloly client area, "DNS-Ve
 
 Not set: AAAA (aqua's firewalld blocks http/https over IPv6; add `@`/`www` AAAA `2a01:4f9:c010:d54e::1` once it
 allows them), DNSSEC (helloly offers no option), MX. If the domain ever sends mail, replace SPF/DMARC/DKIM first.
-
-The container joins `streamator_edge`, the Caddy stack's network. If that stack is taken down with `docker compose down`,
-Docker can't remove the network while this container is attached; stop this one first (`docker compose -f
-/opt/zenithlane-web/docker-compose.yml down`), then bring it back up after the streamator stack.
