@@ -264,3 +264,8 @@ body::before {
 .section__lede a:hover, .section__lede a:focus-visible { color: var(--cyan); }
 .aside { margin: 14px 0 0; padding-left: 14px; border-left: 2px solid var(--gold); color: var(--muted); font-size: .95rem; }
 .aside a { color: var(--gold-soft); }
+
+/* 404 and error pages */
+.page-error { min-height: 100vh; display: grid; place-items: center; text-align: center; }
+.page-error .eyebrow { justify-content: center; }
+.page-error__back { margin-top: 32px; }

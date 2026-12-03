@@ -1,10 +1,24 @@
 # Zenithlane website (container zenithlane-web, /opt/zenithlane-web)
+# Security headers for the pages themselves come from nginx (docker/security-headers.conf); Caddy adds HSTS,
+# hides Server/Via and gives the www redirect the same protection.
 zenithlane.at {
     encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        -Server
+        -Via
+    }
     reverse_proxy zenithlane-web:8080
-    header Strict-Transport-Security "max-age=31536000"
 }
 
 www.zenithlane.at {
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
     redir https://zenithlane.at{uri} permanent
 }
