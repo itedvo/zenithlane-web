@@ -36,6 +36,12 @@ Locally: `python3 tools/videos.py` before `docker build`.
 Adding analytics, embeds, forms, a newsletter or anything that stores data means updating `/privacy` first (and maybe a
 consent mechanism).
 
+## Languages
+
+`index.html` (English, `/`) and `de.html` (German, `/de`) share the same markup: change both together. They point to
+each other (`hreflang`, the EN/DE switch in the nav), and `main.js` picks its few strings by `<html lang>`. The legal
+pages hold both languages on one page, German first as the binding version.
+
 ## Local preview
 
 ```bash
