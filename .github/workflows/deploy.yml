@@ -17,7 +17,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build image
         run: docker build --build-arg REVISION=${{ github.sha }} -t zenithlane-web:${{ github.sha }} .
@@ -40,7 +40,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: docker save zenithlane-web:${{ github.sha }} | gzip -1 > image.tar.gz
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name != 'pull_request'
         with:
           name: image
@@ -55,7 +55,7 @@ jobs:
       name: production
       url: https://zenithlane.at
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: image
 
