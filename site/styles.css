@@ -85,7 +85,7 @@ body::before {
   linear-gradient(to bottom, rgba(5,7,13,.55) 0%, transparent 22%, transparent 60%, var(--bg) 100%); }
 .hero__content { text-align: center; padding: calc(var(--nav-h) + 24px) 24px 96px; max-width: 980px; }
 .hero__logo { width: min(860px, 92vw); height: auto; margin: 8px auto 18px; filter: drop-shadow(0 6px 30px rgba(0,0,0,.6)); }
-.hero__lede { font: 400 clamp(1.1rem, .9rem + .8vw, 1.45rem)/1.5 var(--display); color: #e8f1fa; max-width: 34ch; margin: 0 auto 32px; text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+.hero__lede { font: 400 clamp(1.1rem, .9rem + .8vw, 1.45rem)/1.5 var(--display); color: #e8f1fa; max-width: 40ch; margin: 0 auto 32px; text-shadow: 0 2px 16px rgba(0,0,0,.8); }
 .hero__actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 .hero__scroll { position: absolute; bottom: 28px; left: 50%; translate: -50% 0; width: 26px; height: 42px; border: 1px solid var(--line-strong); border-radius: 14px; }
 .hero__scroll span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; translate: -50% 0; border-radius: 2px; background: var(--cyan); animation: scroll 2s ease-in-out infinite; }
@@ -253,3 +253,14 @@ body::before {
 .vid:hover .vid__title { color: #fff; }
 .videos__actions { display: flex; gap: 14px; flex-wrap: wrap; margin: 0; }
 .videos__actions .btn { cursor: pointer; font-family: var(--display); }
+
+/* language switch, visible on every screen size */
+.nav { gap: 20px; }
+.nav nav { margin-left: auto; }
+.nav__lang { padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--text); text-decoration: none; font: 600 .75rem var(--display); letter-spacing: .16em; }
+.nav__lang:hover, .nav__lang:focus-visible { border-color: var(--cyan); color: var(--cyan); }
+
+.section__lede a { color: var(--text); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.section__lede a:hover, .section__lede a:focus-visible { color: var(--cyan); }
+.aside { margin: 14px 0 0; padding-left: 14px; border-left: 2px solid var(--gold); color: var(--muted); font-size: .95rem; }
+.aside a { color: var(--gold-soft); }

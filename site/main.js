@@ -51,6 +51,7 @@ if ("IntersectionObserver" in window) {
 // Devlog: the YouTube playlist, copied into /videos.json and /assets/videos/ at build time.
 const PLAYLIST = "PLdDxsyLXzZHs";
 const SHOWN = 8;
+const DE = document.documentElement.lang === "de";
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 fetch("/videos.json")
   .then((r) => (r.ok ? r.json() : []))
@@ -82,7 +83,7 @@ fetch("/videos.json")
       title.className = "vid__title";
       title.textContent = v.title;
       a.append(thumb, ep, title);
-      a.setAttribute("aria-label", `${ep.textContent}: ${v.title} (${fmt(v.duration)}, opens YouTube)`);
+      a.setAttribute("aria-label", `${ep.textContent}: ${v.title} (${fmt(v.duration)}, ${DE ? "öffnet YouTube" : "opens YouTube"})`);
       li.append(a);
       list.append(li);
     });
@@ -90,7 +91,7 @@ fetch("/videos.json")
     if (videos.length > SHOWN) {
       list.classList.add("is-collapsed");
       const more = document.getElementById("videos-more");
-      more.textContent = `Show all ${videos.length}`;
+      more.textContent = DE ? `Alle ${videos.length} anzeigen` : `Show all ${videos.length}`;
       more.hidden = false;
       more.addEventListener("click", () => { list.classList.remove("is-collapsed"); more.hidden = true; });
     }

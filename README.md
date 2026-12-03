@@ -4,7 +4,7 @@ The website of [Zenithlane](https://zenithlane.at), a top-down space game in dev
 A static one-pager (no build step, no frameworks, no tracking) served by nginx in its own container.
 
 ```
-site/                 the website (index.html, imprint/privacy/credits.html, styles.css, main.js, 404.html, assets/)
+site/                 the website (index.html in English, de.html in German at /de, imprint/privacy/credits.html, styles.css, main.js, 404.html, assets/)
 tools/videos.py       copies the YouTube playlist into the site at build time
 docker/               nginx config and security headers baked into the image
 Dockerfile            nginx-unprivileged + site, port 8080, /healthz

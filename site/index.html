@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zenithlane — a top-down space game in development</title>
-<meta name="description" content="Zenithlane is a top-down space game in development: inertial flight, a living economy, convoys, contracts and fleets in the Sol system.">
+<meta name="description" content="Zenithlane is a top-down space game in development: inertial flight, a living economy, convoys, contracts and fleets in a living galaxy.">
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="https://zenithlane.at/">
+<link rel="alternate" hreflang="en" href="https://zenithlane.at/">
+<link rel="alternate" hreflang="de" href="https://zenithlane.at/de">
+<link rel="alternate" hreflang="x-default" href="https://zenithlane.at/">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zenithlane">
-<meta property="og:description" content="A top-down space game about flight, trade and fleets in a living solar system. In development.">
+<meta property="og:description" content="A top-down space game about flight, trade and fleets in a living galaxy. In development.">
 <meta property="og:url" content="https://zenithlane.at/">
 <meta property="og:image" content="https://zenithlane.at/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -35,6 +38,7 @@
     <a href="#devlog">Devlog</a>
     <a href="#status">Status</a>
   </nav>
+  <a class="nav__lang" href="/de" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
 </header>
 
 <main>
@@ -48,7 +52,7 @@
   <div class="hero__content">
     <p class="tag"><span class="dot"></span>In development · first look</p>
     <h1 id="hero-title"><img class="hero__logo" src="/assets/img/emblem.webp" alt="Zenithlane" width="1400" height="560"></h1>
-    <p class="hero__lede">A top-down space game about flight, trade and fleets in a living solar system.</p>
+    <p class="hero__lede">A top-down space game about flight, trade and fleets in a living galaxy.</p>
     <div class="hero__actions">
       <a class="btn btn--primary" href="#teaser">Watch the teaser</a>
       <a class="btn" href="#gameplay">What you'll do</a>
@@ -107,28 +111,29 @@
     <header class="section__head">
       <p class="eyebrow">Gameplay</p>
       <h2 id="gameplay-title">Fly it. Trade it. Command it.</h2>
-      <p class="section__lede">Inspired by Escape Velocity, Endless Sky and Star Valor, but slower and more deliberate, with more story and less loot. Everything runs on one simulation, whether you are watching or not.</p>
+      <p class="section__lede">Inspired by <a href="https://evnova.miraheze.org/wiki/Main_Page" rel="noopener">Escape Velocity</a>, <a href="https://endless-sky.github.io/" rel="noopener">Endless Sky</a>, <a href="https://store.steampowered.com/app/833360/Star_Valor/" rel="noopener">Star Valor</a> and <a href="https://i-war2.com/" rel="noopener">Independence War 2</a>, but slower and more deliberate, with more story and less loot. The universe runs as one simulation, whether you're watching or not.</p>
+      <p class="aside">Never played Independence War 2? It still has an active community at <a href="https://i-war2.com/" rel="noopener">i-war2.com</a>, and it deserves some love.</p>
     </header>
     <div class="cards">
       <article class="card">
         <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 20l8-4 8 4z"/></svg></div>
         <h3>Inertial flight</h3>
-        <p>Your ship flies by its equipment: engines, thrusters, dampers and mass. Afterburners, a travel drive for the long hauls, mass lock near planets and stations, and cruise control when you'd rather watch the stars.</p>
+        <p>Your ship flies the way it's built. Engines, thrusters and dampers decide how it accelerates and turns, and every tonne of cargo adds weight. For the long distances between worlds there's the travel drive, as long as no planet or station mass-locks it.</p>
       </article>
       <article class="card">
         <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-10M14 5h6v6"/></svg></div>
         <h3>A living economy</h3>
-        <p>Markets with real stock and prices. Production chains from water and ore to metals and machinery. Trading companies, free traders and supply fleets compete for the same cargo you do.</p>
+        <p>Every station keeps its own stock, and prices follow supply and demand. Production chains turn water and ore into metals and machinery, and trading companies, free traders and supply fleets go after the same cargo you do.</p>
       </article>
       <article class="card">
         <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="8" height="10" rx="1"/><rect x="13" y="7" width="8" height="10" rx="1"/><path d="M11 12h2"/></svg></div>
         <h3>Containers & contracts</h3>
-        <p>Haul cargo in the hold or in remote-controlled containers. Take delivery contracts, trade without docking, and see the risk of a route priced in before you commit to it.</p>
+        <p>Carry goods in your hold or in containers you steer by remote control, and trade with a station without ever docking. Delivery contracts pay for getting the right cargo to the right place on time.</p>
       </article>
       <article class="card">
         <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></div>
         <h3>Turrets & fleets</h3>
-        <p>From fighters to destroyers and carriers: turrets with firing arcs, spinal railguns and drone hangars. Ships take damage to their subsystems, and convoys hire escorts to get through.</p>
+        <p>From fighters to destroyers and carriers. Turrets track their targets within their firing arcs, frigates carry a spinal railgun and a drone hangar, and hits knock out individual subsystems. Traders band together in convoys and hire escorts to make it through.</p>
       </article>
     </div>
   </div>
@@ -200,9 +205,9 @@
       <p>Zenithlane is made by <b>ITEDVOGames</b>,<br>a private, non-commercial project. Built with Godot.</p>
     </div>
     <nav class="footer__links" aria-label="Legal">
-      <a href="/imprint">Legal notice <span lang="de">(Impressum)</span></a>
-      <a href="/privacy">Privacy <span lang="de">(Datenschutz)</span></a>
-      <a href="/credits">Credits &amp; licenses</a>
+      <a href="/imprint#en">Legal notice <span lang="de">(Impressum)</span></a>
+      <a href="/privacy#en">Privacy <span lang="de">(Datenschutz)</span></a>
+      <a href="/credits#en">Credits &amp; licenses</a>
       <a href="mailto:itedvo@itedvo.eu">Contact</a>
       <a href="https://www.youtube.com/@ITEDVOGames" rel="noopener">YouTube ↗</a>
     </nav>
