@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenithlane — a top-down space game in development</title>
+<meta name="description" content="Zenithlane is a top-down space game in development: inertial flight, a living economy, convoys, contracts and fleets in the Sol system.">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://zenithlane.at/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zenithlane">
+<meta property="og:description" content="A top-down space game about flight, trade and fleets in a living solar system. In development.">
+<meta property="og:url" content="https://zenithlane.at/">
+<meta property="og:image" content="https://zenithlane.at/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/Oxanium-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer></script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="nav__brand" href="#top" aria-label="Zenithlane, back to top">
+    <img src="/assets/img/favicon.svg" alt="" width="28" height="28">
+    <span>Zenithlane</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#teaser">Teaser</a>
+    <a href="#world">World</a>
+    <a href="#gameplay">Gameplay</a>
+    <a href="#screens">Screens</a>
+    <a href="#status">Status</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero__bg">
+    <source media="(max-width: 960px)" srcset="/assets/img/hero-fleet-960.webp">
+    <img src="/assets/img/hero-fleet.webp" alt="A Federation fleet in formation above Earth" fetchpriority="high">
+  </picture>
+  <div class="hero__shade"></div>
+  <div class="hero__content">
+    <p class="tag"><span class="dot"></span>In development · first look</p>
+    <h1 id="hero-title"><img class="hero__logo" src="/assets/img/emblem.webp" alt="Zenithlane" width="1400" height="560"></h1>
+    <p class="hero__lede">A top-down space game about flight, trade and fleets in a living solar system.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#teaser">Watch the teaser</a>
+      <a class="btn" href="#gameplay">What you'll do</a>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#teaser" aria-label="Scroll down"><span></span></a>
+</section>
+
+<section class="section teaser" id="teaser" aria-labelledby="teaser-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">Transmission 01</p>
+      <h2 id="teaser-title">First look</h2>
+    </header>
+    <div class="video">
+      <video id="teaser-video" controls preload="none" playsinline poster="/assets/video/teaser-poster.webp">
+        <source src="/assets/video/teaser-en.mp4" type="video/mp4">
+      </video>
+      <div class="video__bar">
+        <div class="seg" role="group" aria-label="Teaser language">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
+        </div>
+        <p class="note">Rendered scenes, not gameplay: the game itself is top-down 2D.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section world" id="world" aria-labelledby="world-title">
+  <div class="wrap split">
+    <div class="split__text">
+      <p class="eyebrow">The setting</p>
+      <h2 id="world-title">Humanity no longer looks up at the stars. It lives among them.</h2>
+      <p>High above Earth, at the heart of the Federation, countless ships begin their journey. Freighters haul ore from the belt to the foundries of Phobos, supply fleets keep the colonies fed, and Federation patrols watch over the lanes between worlds.</p>
+      <p>Not everyone out there plays by the Federation's rules. Independents trade where the margins are, pirates go where the cargo is, and beyond the familiar worlds waits a universe that has yet to reveal all of its secrets.</p>
+      <ul class="factions">
+        <li><b>Federation</b><span>Holds the core worlds, with navies that patrol and replace their losses.</span></li>
+        <li><b>Independents</b><span>Traders, captains and groupings who fly where the money is.</span></li>
+        <li><b>Pirates</b><span>No territory, just opportunity and other people's containers.</span></li>
+      </ul>
+    </div>
+    <figure class="split__media">
+      <img src="/assets/img/dock.webp" srcset="/assets/img/dock-960.webp 960w, /assets/img/dock.webp 1920w" sizes="(max-width: 960px) 100vw, 55vw" alt="Earth Orbital spacedock with a ship departing" loading="lazy" width="1920" height="1080">
+      <figcaption>Earth Orbital, the Federation's spacedock (render)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section gameplay" id="gameplay" aria-labelledby="gameplay-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">Gameplay</p>
+      <h2 id="gameplay-title">Fly it. Trade it. Command it.</h2>
+      <p class="section__lede">Inspired by Escape Velocity, Endless Sky and Star Valor, but slower and more deliberate, with more story and less loot. Everything runs on one simulation, whether you are watching or not.</p>
+    </header>
+    <div class="cards">
+      <article class="card">
+        <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 20l8-4 8 4z"/></svg></div>
+        <h3>Inertial flight</h3>
+        <p>Your ship flies by its equipment: engines, thrusters, dampers and mass. Afterburners, a travel drive for the long hauls, mass lock near planets and stations, and cruise control when you'd rather watch the stars.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-10M14 5h6v6"/></svg></div>
+        <h3>A living economy</h3>
+        <p>Markets with real stock and prices. Production chains from water and ore to metals and machinery. Trading companies, free traders and supply fleets compete for the same cargo you do.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="8" height="10" rx="1"/><rect x="13" y="7" width="8" height="10" rx="1"/><path d="M11 12h2"/></svg></div>
+        <h3>Containers & contracts</h3>
+        <p>Haul cargo in the hold or in remote-controlled containers. Take delivery contracts, trade without docking, and see the risk of a route priced in before you commit to it.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></div>
+        <h3>Turrets & fleets</h3>
+        <p>From fighters to destroyers and carriers: turrets with firing arcs, spinal railguns and drone hangars. Ships take damage to their subsystems, and convoys hire escorts to get through.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-hidden="true">
+  <img src="/assets/img/belt.webp" srcset="/assets/img/belt-960.webp 960w, /assets/img/belt.webp 1920w" sizes="100vw" alt="" loading="lazy">
+  <p class="band__quote">“Beyond the familiar worlds waits a universe that has yet to reveal all of its secrets.”</p>
+</section>
+
+<section class="section screens" id="screens" aria-labelledby="screens-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">In game</p>
+      <h2 id="screens-title">Screenshots</h2>
+      <p class="section__lede">Work in progress, straight from the current build.</p>
+    </header>
+    <ul class="gallery">
+      <li><a href="/assets/shots/01-flight-target-station.webp" data-caption="Flight HUD near Earth with Earth Orbital targeted"><img src="/assets/shots/01-flight-target-station-640.webp" alt="Flight HUD near Earth" loading="lazy" width="640" height="360"></a></li>
+      <li><a href="/assets/shots/10-sector-map.webp" data-caption="Sector map of Sol with trade routes"><img src="/assets/shots/10-sector-map-640.webp" alt="Sector map of Sol" loading="lazy" width="640" height="360"></a></li>
+      <li><a href="/assets/shots/04-docked-market.webp" data-caption="Docked at Earth Orbital: the market"><img src="/assets/shots/04-docked-market-640.webp" alt="Station market screen" loading="lazy" width="640" height="360"></a></li>
+      <li><a href="/assets/shots/14-travel-drive.webp" data-caption="Travel drive between Earth and Mars"><img src="/assets/shots/14-travel-drive-640.webp" alt="Ship in travel drive" loading="lazy" width="640" height="360"></a></li>
+      <li><a href="/assets/shots/45-frigate-aim.webp" data-caption="Federation frigate aiming its turrets"><img src="/assets/shots/45-frigate-aim-640.webp" alt="Frigate aiming turrets" loading="lazy" width="640" height="360"></a></li>
+      <li><a href="/assets/shots/47-frigate-hangar.webp" data-caption="The frigate's drone hangar opening"><img src="/assets/shots/47-frigate-hangar-640.webp" alt="Frigate drone hangar" loading="lazy" width="640" height="360"></a></li>
+      <li><a href="/assets/shots/22-federation-hulls.webp" data-caption="Federation hulls, fighter to carrier"><img src="/assets/shots/22-federation-hulls-640.webp" alt="Federation ship hulls lined up" loading="lazy" width="640" height="360"></a></li>
+      <li><a href="/assets/shots/28-asteroid-base.webp" data-caption="Pallas: an asteroid that is itself a base"><img src="/assets/shots/28-asteroid-base-640.webp" alt="Asteroid base at Pallas" loading="lazy" width="640" height="360"></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section status" id="status" aria-labelledby="status-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">Flight log</p>
+      <h2 id="status-title">Where it stands</h2>
+      <p class="section__lede">Zenithlane is a hobby project, built for the fun of it in Godot and C#. No release date and no store page yet, only steady progress.</p>
+    </header>
+    <ol class="timeline">
+      <li class="is-done"><span class="timeline__k">Done</span><h3>Sol, flyable</h3><p>The Sun, planets, moons and the asteroid belt. Stations, spaceports and asteroid bases with docking, landing and traffic control.</p></li>
+      <li class="is-done"><span class="timeline__k">Done</span><h3>Economy & traders</h3><p>Markets, production chains, trading companies, free traders, supply fleets, delivery contracts and a hangar for your own fleet.</p></li>
+      <li class="is-active"><span class="timeline__k">Now</span><h3>Combat, convoys & escorts</h3><p>Turrets and fixed guns, damage to subsystems, captains who gain experience, and convoys that weigh risk against profit.</p></li>
+      <li><span class="timeline__k">Next</span><h3>Beyond Sol</h3><p>Jump routes to further sectors, a galaxy map, background sectors that keep living while you're away, and the story.</p></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img src="/assets/img/itedvogames.webp" alt="ITEDVOGames" width="96" height="88" loading="lazy">
+      <p>Zenithlane is made by <b>ITEDVOGames</b>.<br>Built with Godot.</p>
+    </div>
+    <p class="footer__fine">© 2026 ITEDVO. No cookies, no tracking.<br>Oxanium font under the SIL Open Font License.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next">›</button>
+</dialog>
+
+</body>
+</html>

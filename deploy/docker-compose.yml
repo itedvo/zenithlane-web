@@ -1,0 +1,26 @@
+# Runs on aqua in /opt/zenithlane-web. The image is not pulled from a registry:
+# CI streams it over SSH into deploy.sh, which `docker load`s it and sets TAG in .env.
+name: zenithlane-web
+
+services:
+  web:
+    image: zenithlane-web:${TAG:?set by deploy.sh}
+    container_name: zenithlane-web
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 64
+    networks: [edge]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+networks:
+  # The Caddy stack's network (/home/streamator/docker-compose.yml); Caddy proxies to zenithlane-web:8080.
+  edge:
+    external: true
+    name: streamator_edge

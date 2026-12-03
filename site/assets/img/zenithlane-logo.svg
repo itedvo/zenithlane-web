@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="760" viewBox="0 0 1920 760">
+<title>Zenithlane — vector logo</title>
+<defs>
+<linearGradient id="silver" x2="0" y2="1"><stop stop-color="#f9fcff"/><stop offset=".42" stop-color="#a9c2d8"/><stop offset=".51" stop-color="#f5f8fc"/><stop offset="1" stop-color="#6886a4"/></linearGradient>
+<linearGradient id="zmetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaf6ff"/><stop offset=".4" stop-color="#92b5d5"/><stop offset=".65" stop-color="#fff5df"/><stop offset="1" stop-color="#326c9f"/></linearGradient>
+<linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#245b91"/><stop offset=".4" stop-color="#b5eaff"/><stop offset=".7" stop-color="#fff3d4"/><stop offset="1" stop-color="#c38a40"/></linearGradient>
+<linearGradient id="line"><stop stop-color="#246c9d" stop-opacity="0"/><stop offset=".25" stop-color="#5acaff"/><stop offset=".5" stop-color="#e9faff"/><stop offset=".75" stop-color="#5acaff"/><stop offset="1" stop-color="#246c9d" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="orbital-path" fill="url(#orbit)"><path d="M510 345 C710 155 1060 72 1260 142 C1440 205 1360 326 1070 443 C1310 319 1400 213 1250 153 C1050 79 720 173 510 345Z"/><path d="M805 534 C570 645 440 722 493 735 C533 746 609 727 667 701 C582 746 485 765 470 737 C442 687 617 591 805 534Z"/></g>
+<g id="monogram" fill="url(#zmetal)" stroke="#d5e9f9" stroke-width="3" stroke-linejoin="round"><path d="M752 235 H1240 L1030 430 H850 L1025 290 H744 L630 352 Z"/><path d="M788 548 H958 L891 605 Q1050 575 1270 590 L1184 684 Q900 650 606 722 Z"/></g>
+<g id="star" transform="translate(1067 130)"><path fill="#d5a35b" d="M0 -123 L11 -26 L71 -65 L27 -10 L92 0 L27 10 L71 65 L11 26 L0 123 L-11 26 L-71 65 L-27 10 L-92 0 L-27 -10 L-71 -65 L-11 -26Z"/><path fill="#fff9e7" d="M0 -105 L7 -12 L67 0 L7 12 L0 105 L-7 12 L-67 0 L-7 -12Z"/></g>
+<g id="rules" fill="url(#line)"><path d="M35 405 L960 398 L1885 405 L960 412Z"/><path d="M35 598 L960 591 L1885 598 L960 605Z"/></g>
+<g id="wordmark" fill="url(#silver)" stroke="#23384e" stroke-width="3" stroke-linejoin="round" fill-rule="evenodd">
+<path id="letter-Z-45" transform="translate(45.000 437) scale(1.115174 1.18)" d="M0 0 H150 L38 94 H150 V120 H0 L112 26 H27 Z"/>
+<path id="letter-E-245" transform="translate(244.616 437) scale(1.115174 1.18)" d="M0 0 H150 L126 26 H29 V46 H119 L97 72 H29 V94 H126 L150 120 H0Z"/>
+<path id="letter-N-444" transform="translate(444.232 437) scale(1.115174 1.18)" d="M0 120 V0 H28 L122 81 V0 H150 V120 H122 L28 39 V120Z"/>
+<path id="letter-I-644" transform="translate(643.848 437) scale(1.115174 1.18)" d="M0 0 H30 V120 H0Z"/>
+<path id="letter-T-710" transform="translate(709.644 437) scale(1.115174 1.18)" d="M0 0 H150 V26 H90 V120 H60 V26 H0Z"/>
+<path id="letter-H-909" transform="translate(909.260 437) scale(1.115174 1.18)" d="M0 0 H29 V46 H121 V0 H150 V120 H121 V73 H29 V120 H0Z"/>
+<path id="letter-L-1109" transform="translate(1108.876 437) scale(1.115174 1.18)" d="M0 0 H29 V94 H150 L126 120 H0Z"/>
+<path id="letter-A-1308" transform="translate(1308.492 437) scale(1.115174 1.18)" d="M0 120 L62 0 H88 L150 120 H118 L75 35 L45 91 H91 L105 117 H34 L32 120Z"/>
+<path id="letter-N-1508" transform="translate(1508.108 437) scale(1.115174 1.18)" d="M0 120 V0 H28 L122 81 V0 H150 V120 H122 L28 39 V120Z"/>
+<path id="letter-E-1708" transform="translate(1707.724 437) scale(1.115174 1.18)" d="M0 0 H150 L126 26 H29 V46 H119 L97 72 H29 V94 H126 L150 120 H0Z"/>
+</g></svg>

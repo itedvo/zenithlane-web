@@ -1,0 +1,10 @@
+# Zenithlane website (container zenithlane-web, /opt/zenithlane-web)
+zenithlane.at {
+    encode zstd gzip
+    reverse_proxy zenithlane-web:8080
+    header Strict-Transport-Security "max-age=31536000"
+}
+
+www.zenithlane.at {
+    redir https://zenithlane.at{uri} permanent
+}
