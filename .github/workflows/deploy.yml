@@ -30,8 +30,10 @@ jobs:
           curl -fsS -o /dev/null http://localhost:8080/styles.css
           curl -fsS -o /dev/null http://localhost:8080/assets/video/teaser-en.mp4
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/does-not-exist)" = 404
+          # legal pages must stay reachable under their stable URLs
+          for p in /imprint /privacy /credits; do curl -fsS http://localhost:8080$p | grep -q 'footer__links' || { echo "broken: $p"; exit 1; }; done
           # every local asset the page references must exist
-          for p in $(grep -oE '(src|href|srcset|poster)="/[^"# ]+' site/index.html | sed -E 's/^[a-z]+="//' | sort -u); do
+          for p in $(grep -ohE '(src|href|srcset|poster)="/[^"# ]+' site/*.html | sed -E 's/^[a-z]+="//' | sort -u); do
             curl -fsS -o /dev/null "http://localhost:8080$p" || { echo "missing: $p"; exit 1; }
           done
           docker rm -f smoke

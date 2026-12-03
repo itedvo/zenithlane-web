@@ -202,3 +202,29 @@ body::before {
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* footer links (all pages) */
+.footer__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer__links a { color: var(--muted); text-decoration: none; font: 500 .78rem var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.footer__links a span { text-transform: none; letter-spacing: .04em; }
+.footer__links a:hover, .footer__links a:focus-visible { color: var(--text); }
+.footer .footer__fine { margin: 28px auto 0; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
+.footer .footer__fine p { margin: 0; font-size: .8rem; color: #6c7c90; max-width: 80ch; }
+
+/* legal pages */
+.legal { padding: calc(var(--nav-h) + 56px) 0 96px; max-width: 780px; }
+.legal h1 { font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem); margin-bottom: 24px; }
+.legal h2 { font-size: 1.15rem; margin: 36px 0 10px; color: #eaf3fb; }
+.legal p, .legal li, .legal dd { color: #b9c7d6; }
+.legal a { color: var(--cyan); }
+.legal ul { padding-left: 1.2em; }
+.legal li { margin-bottom: .5em; }
+.legal hr { border: 0; height: 1px; margin: 72px 0; background: linear-gradient(90deg, transparent, var(--line-strong), transparent); }
+.legal .lede { font-size: 1.05rem; color: var(--text); padding: 16px 20px; border-left: 2px solid var(--cyan); background: linear-gradient(90deg, rgba(36,108,157,.14), transparent); }
+.legal .translation-note, .legal .stand { font: .8rem var(--mono); color: var(--muted); }
+.legal .see-also { margin-top: 40px; }
+.legal section { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.facts, .credits { display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; margin: 0; }
+.facts dt, .credits dt { font: 600 .78rem var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--text); padding-top: 4px; }
+.facts dd, .credits dd { margin: 0; }
+@media (max-width: 560px) { .facts, .credits { grid-template-columns: 1fr; gap: 2px; } .facts dd, .credits dd { margin-bottom: 12px; } }

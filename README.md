@@ -11,6 +11,20 @@ deploy/               what runs on aqua: compose file, deploy script, Caddy snip
 .github/workflows/    build, smoke test and deploy on every push to main
 ```
 
+## Privacy and legal pages
+
+`/imprint`, `/privacy` and `/credits` (German first, English translation below; served from `site/<name>.html`).
+The privacy policy describes what really happens, so keep these in sync with it:
+
+- no cookies, no browser storage, no external requests (fonts, video, scripts all self-hosted);
+- no access logs: nginx has `access_log off`, Caddy has no `log` directive for the site;
+- Caddy's error log can hold client IPs and rotates at 3 × 10 MB (`logging` on the caddy service in
+  `/home/streamator/docker-compose.yml`, Caddy pinned to `caddy:2.10.2-alpine`);
+- hosting Hetzner (Helsinki), email via Microsoft 365.
+
+Adding analytics, embeds, forms, a newsletter or anything that stores data means updating `/privacy` first (and maybe a
+consent mechanism).
+
 ## Local preview
 
 ```bash
