@@ -103,10 +103,10 @@ Zone at helloly (ns1–4.helloly.com, edited in the helloly client area, "DNS-Ve
 | Record | Value | Why |
 |---|---|---|
 | `@`, `www` A | `157.180.43.174` | aqua |
+| `@`, `www` AAAA | `2a01:4f9:c010:d54e::1` | aqua (firewalld `public` zone allows http/https) |
 | `@` TXT | `v=spf1 -all` | the domain sends no mail |
 | `_dmarc` TXT | `v=DMARC1; p=reject; adkim=s; aspf=s` | reject spoofed mail |
 | `*._domainkey` TXT | `v=DKIM1; p=` | no valid DKIM keys |
 | `@` CAA | `0 issue "letsencrypt.org"`, `0 issue "sectigo.com"`, `0 issuewild ";"`, `0 iodef "mailto:itedvo@itedvo.eu"` | only Caddy's CAs (Let's Encrypt, ZeroSSL) |
 
-Not set: AAAA (aqua's firewalld blocks http/https over IPv6; add `@`/`www` AAAA `2a01:4f9:c010:d54e::1` once it
-allows them), DNSSEC (helloly offers no option), MX. If the domain ever sends mail, replace SPF/DMARC/DKIM first.
+Not set: DNSSEC (helloly offers no option), MX. If the domain ever sends mail, replace SPF/DMARC/DKIM first.
