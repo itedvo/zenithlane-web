@@ -47,3 +47,52 @@ if ("IntersectionObserver" in window) {
     io.observe(el);
   });
 }
+
+// Devlog: the YouTube playlist, copied into /videos.json and /assets/videos/ at build time.
+const PLAYLIST = "PLdDxsyLXzZHs";
+const SHOWN = 8;
+const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+fetch("/videos.json")
+  .then((r) => (r.ok ? r.json() : []))
+  .then((videos) => {
+    if (!videos.length) return;
+    const list = document.getElementById("videos");
+    videos.slice().reverse().forEach((v, i) => {
+      const li = document.createElement("li");
+      if (i >= SHOWN) li.className = "is-extra";
+      const a = document.createElement("a");
+      a.className = "vid";
+      a.href = `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}&list=${PLAYLIST}`;
+      a.rel = "noopener";
+      const thumb = document.createElement("span");
+      thumb.className = "vid__thumb";
+      const img = document.createElement("img");
+      Object.assign(img, { src: `/assets/videos/${encodeURIComponent(v.id)}.webp`, alt: "", loading: "lazy", width: 640, height: 360 });
+      const dur = document.createElement("span");
+      dur.className = "vid__dur";
+      dur.textContent = fmt(v.duration);
+      const play = document.createElement("span");
+      play.className = "vid__play";
+      play.setAttribute("aria-hidden", "true");
+      thumb.append(img, dur, play);
+      const ep = document.createElement("span");
+      ep.className = "vid__ep";
+      ep.textContent = v.episode != null ? `Devlog ${String(v.episode).padStart(3, "0")}` : "Devlog";
+      const title = document.createElement("span");
+      title.className = "vid__title";
+      title.textContent = v.title;
+      a.append(thumb, ep, title);
+      a.setAttribute("aria-label", `${ep.textContent}: ${v.title} (${fmt(v.duration)}, opens YouTube)`);
+      li.append(a);
+      list.append(li);
+    });
+    list.hidden = false;
+    if (videos.length > SHOWN) {
+      list.classList.add("is-collapsed");
+      const more = document.getElementById("videos-more");
+      more.textContent = `Show all ${videos.length}`;
+      more.hidden = false;
+      more.addEventListener("click", () => { list.classList.remove("is-collapsed"); more.hidden = true; });
+    }
+  })
+  .catch(() => {});

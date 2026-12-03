@@ -1,3 +1,6 @@
 .DS_Store
 *.tar
 *.tar.gz
+site/videos.json
+site/assets/videos/
+__pycache__/

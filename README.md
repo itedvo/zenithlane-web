@@ -4,7 +4,8 @@ The website of [Zenithlane](https://zenithlane.at), a top-down space game in dev
 A static one-pager (no build step, no frameworks, no tracking) served by nginx in its own container.
 
 ```
-site/                 the website (index.html, styles.css, main.js, 404.html, assets/)
+site/                 the website (index.html, imprint/privacy/credits.html, styles.css, main.js, 404.html, assets/)
+tools/videos.py       copies the YouTube playlist into the site at build time
 docker/               nginx config and security headers baked into the image
 Dockerfile            nginx-unprivileged + site, port 8080, /healthz
 deploy/               what runs on aqua: compose file, deploy script, Caddy snippet
@@ -20,7 +21,17 @@ The privacy policy describes what really happens, so keep these in sync with it:
 - no access logs: nginx has `access_log off`, Caddy has no `log` directive for the site;
 - Caddy's error log can hold client IPs and rotates at 3 × 10 MB (`logging` on the caddy service in
   `/home/streamator/docker-compose.yml`, Caddy pinned to `caddy:2.10.2-alpine`);
-- hosting Hetzner (Helsinki), email via Microsoft 365.
+- hosting Hetzner (Helsinki), email via Microsoft 365;
+- YouTube only as plain links; the devlog list's thumbnails are copies served from this site.
+
+## Devlog videos
+
+The Devlog section lists the YouTube playlist `PLdDxsyLXzZHs`. `tools/videos.py` (yt-dlp + Pillow) writes
+`site/videos.json` and `site/assets/videos/<id>.webp` at build time (both git-ignored); `main.js` renders them, newest
+first. CI runs it on every build and once a day (05:17 UTC), deploying the daily run only if the list changed, so a new
+video shows up within a day; run the workflow by hand for sooner. If YouTube can't be reached, a push build keeps the live
+site's list (`--from-live`). Titles shaped `NNN: Zenithlane - Title` become "Devlog NNN" and "Title".
+Locally: `python3 tools/videos.py` before `docker build`.
 
 Adding analytics, embeds, forms, a newsletter or anything that stores data means updating `/privacy` first (and maybe a
 consent mechanism).

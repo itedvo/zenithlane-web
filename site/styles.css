@@ -234,3 +234,22 @@ body::before {
 .more svg { width: 22px; height: 22px; fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-linejoin: round; }
 .more a { color: var(--text); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .more a:hover, .more a:focus-visible { color: var(--cyan); }
+
+/* devlog videos */
+.videos { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px 18px; }
+.videos.is-collapsed .is-extra { display: none; }
+.vid { display: grid; gap: 6px; text-decoration: none; color: var(--text); }
+.vid__thumb { position: relative; display: block; overflow: hidden; border-radius: 4px; border: 1px solid var(--line); background: #000; }
+.vid__thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .4s, filter .4s; filter: saturate(.9) brightness(.92); }
+.vid__dur { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: 3px; background: rgba(5,7,13,.85); font: 500 .75rem var(--mono); color: var(--text); }
+.vid__play { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(5,7,13,.55); backdrop-filter: blur(4px); opacity: 0; transform: scale(.9); transition: opacity .25s, transform .25s; }
+.vid__play::after { content: ""; position: absolute; left: 21px; top: 17px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent var(--cyan); }
+.vid:hover .vid__thumb img, .vid:focus-visible .vid__thumb img { transform: scale(1.04); filter: saturate(1.1); }
+.vid:hover .vid__play, .vid:focus-visible .vid__play { opacity: 1; transform: none; }
+.vid:focus-visible { outline: none; }
+.vid:focus-visible .vid__thumb { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.vid__ep { font: 500 .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-top: 4px; }
+.vid__title { font: 600 1rem/1.35 var(--display); }
+.vid:hover .vid__title { color: #fff; }
+.videos__actions { display: flex; gap: 14px; flex-wrap: wrap; margin: 0; }
+.videos__actions .btn { cursor: pointer; font-family: var(--display); }

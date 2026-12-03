@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"   # daily: pick up new videos in the YouTube playlist (deploys only if they changed)
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -16,8 +18,32 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      videos_changed: ${{ steps.videos.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Fetch the YouTube playlist (thumbnails and videos.json, self-hosted)
+        id: videos
+        run: |
+          pip install --quiet --upgrade yt-dlp pillow
+          if python3 tools/videos.py; then
+            source=youtube
+          elif [ "${{ github.event_name }}" = schedule ]; then
+            echo "::error::YouTube playlist could not be fetched"; exit 1
+          else
+            echo "::warning::YouTube unreachable, keeping the list the live site has"
+            python3 tools/videos.py --from-live && source=live || source=none
+          fi
+          live=$(curl -fsS https://zenithlane.at/videos.json 2>/dev/null | sha256sum | cut -d' ' -f1 || true)
+          new=$( [ -f site/videos.json ] && sha256sum < site/videos.json | cut -d' ' -f1 || true)
+          changed=$([ "$live" != "$new" ] && echo true || echo false)
+          echo "source=$source changed=$changed"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
       - name: Build image
         run: docker build --build-arg REVISION=${{ github.sha }} -t zenithlane-web:${{ github.sha }} .
@@ -39,11 +65,11 @@ jobs:
           docker rm -f smoke
 
       - name: Export image
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !(github.event_name == 'schedule' && steps.videos.outputs.changed != 'true')
         run: docker save zenithlane-web:${{ github.sha }} | gzip -1 > image.tar.gz
 
       - uses: actions/upload-artifact@v7
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !(github.event_name == 'schedule' && steps.videos.outputs.changed != 'true')
         with:
           name: image
           path: image.tar.gz
@@ -51,7 +77,11 @@ jobs:
 
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # pushes to main and manual runs always deploy; the daily run only when the playlist changed
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'schedule' && needs.build.outputs.videos_changed == 'true'))
     runs-on: ubuntu-latest
     environment:
       name: production
